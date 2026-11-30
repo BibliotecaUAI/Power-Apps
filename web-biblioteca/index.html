@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliotecas UAI</title>
+<meta name="description" content="Prototipo de rediseño del sitio de Bibliotecas UAI con el formato visual de uai.cl.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Bibliotecas UAI — prototipo con formato uai.cl
+   Contenido: bibliotecas.uai.cl · Formato: www.uai.cl
+   ========================================================== */
+:root{
+  /* Formato UAI */
+  --ink:#15171a;          /* barra superior, textos, pie */
+  --black:#000;           /* bandas oscuras */
+  --cyan:#009fe3;         /* botones y enlaces UAI */
+  --cyan-dark:#007fb5;    /* hover de botones */
+  --white:#fff;
+  --paper:#f4f4f4;        /* fondos suaves */
+  --line:#d6d6d6;         /* bordes de tarjetas */
+  --muted:#5c6066;
+  /* Identidad Biblioteca */
+  --yellow:#ffb606;
+  /* Colores por área (de la sección Libros nuevos) */
+  --artes:#83368d; --bib:#bb8888; --com:#ef3340; --der:#24559d; --dis:#fcc002;
+  --gob:#2bafaf; --ing:#00adda; --neg:#00a297; --psi:#e9662a;
+
+  --font:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-display:"Montserrat","Roboto",system-ui,sans-serif;
+  --wrap:1248px;
+  --gutter:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Botones UAI ---------- */
+.btn{display:inline-flex;align-items:center;gap:.4em;background:var(--cyan);color:var(--white);text-decoration:none;
+  font:500 14px/1 var(--font);text-transform:uppercase;letter-spacing:.02em;padding:14px 26px;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--cyan-dark)}
+.more{color:var(--cyan);font:700 12px/1 var(--font);text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.more:hover{color:var(--cyan-dark)}
+
+/* ---------- Títulos de sección: "Negrita Regular" + línea ---------- */
+.sec{padding:56px 0;scroll-margin-top:72px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--cyan);padding-bottom:14px;margin-bottom:24px}
+.sec-title{margin:0;font:400 clamp(24px,3vw,30px)/1.15 var(--font-display);letter-spacing:-.01em}
+.sec-title b{font-weight:800}
+.sec-sub{margin:-8px 0 24px;color:var(--muted);font-size:15px}
+.dark{background:var(--black);color:var(--white)}
+.dark .sec-head{border-color:var(--cyan)}
+.dark .sec-sub{color:#b9bcc0}
+.soft{background:var(--paper)}
+
+/* ---------- Barra superior (estilo uai.cl) ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--white);height:72px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:none}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--white)}
+.brand-main{font:800 22px/1 var(--font-display);letter-spacing:.01em;padding-bottom:4px;border-bottom:3px solid var(--yellow)}
+.brand-sub{font:700 10px/1.25 var(--font);letter-spacing:.04em;text-transform:uppercase;border-left:1px solid #3a3d42;padding-left:14px}
+.top-actions{display:flex;align-items:stretch;height:100%}
+.top-btn{display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--white);cursor:pointer;
+  font:400 15px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;padding:0 24px;text-decoration:none}
+.top-btn + .top-btn{border-left:1px solid #3a3d42}
+.top-btn:hover{color:var(--cyan)}
+.top-btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- Menú superpuesto (estilo uai.cl) ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:linear-gradient(135deg,#f2f2f2 0%,#b9bbbe 55%,#6a6c70 100%)}
+.overlay.open{display:flex}
+.overlay-bar{background:var(--ink);height:72px;flex:none}
+.overlay-bar .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:none}
+.overlay-body{overflow:auto;padding:40px 0 56px}
+.menu-main,.menu-sub{list-style:none;margin:0;padding:0}
+.menu-main a{display:inline-block;font:700 17px/1 var(--font);text-decoration:none;padding:8px 0;color:var(--ink)}
+.menu-main a:hover,.menu-sub a:hover{color:var(--cyan-dark)}
+.menu-main .group{margin:18px 0 6px;font:700 12px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.menu-sub{margin-top:36px}
+.menu-sub a{display:inline-block;font:400 16px/1 var(--font);padding:8px 0;color:var(--ink)}
+.social{display:flex;gap:14px;margin-top:28px}
+.social a{display:grid;place-items:center;width:36px;height:36px;color:var(--ink)}
+.social svg{width:28px;height:28px}
+.search-panel{max-width:720px}
+.search-panel h2{font:300 clamp(26px,4vw,40px)/1.15 var(--font-display);margin:0 0 20px}
+
+/* ---------- Hero con buscador del catálogo ---------- */
+.hero{position:relative;min-height:min(620px,86vh);display:flex;align-items:flex-end;color:var(--white);
+  background:#222 url("https://bibliotecas.uai.cl/wp-content/uploads/2020/05/fondo-libros.jpg") center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.2) 100%)}
+.hero .wrap{position:relative;width:100%;padding-top:72px;padding-bottom:64px}
+.kicker{display:block;font:700 15px/1 var(--font);text-transform:uppercase;letter-spacing:.02em;margin-bottom:14px}
+.kicker.y{color:var(--yellow)}
+.hero h1{font:300 clamp(30px,4.6vw,52px)/1.12 var(--font-display);margin:0 0 28px;max-width:16ch}
+.catalog{display:flex;max-width:760px;background:var(--white);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.catalog input{flex:1;min-width:0;border:0;font:400 17px/1.2 var(--font);padding:18px 20px;color:var(--ink);background:transparent}
+.catalog input:focus{outline:none}
+.catalog:focus-within{outline:3px solid var(--yellow)}
+.catalog button{flex:none;width:64px;border:0;background:var(--cyan);color:var(--white);cursor:pointer;display:grid;place-items:center}
+.catalog button:hover{background:var(--cyan-dark)}
+.catalog button svg{width:24px;height:24px}
+.hero-click{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:22px;font-size:15px}
+.hero-click strong{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.hero-click a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+.hero-click a:hover{border-color:var(--yellow);color:var(--yellow)}
+
+/* ---------- A un click: pestañas ---------- */
+.tabs{display:flex;gap:0;border:1px solid var(--line);width:max-content;max-width:100%;margin-bottom:24px;overflow-x:auto}
+.tab{background:var(--white);border:0;padding:12px 22px;font:500 14px/1 var(--font);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;color:var(--ink);white-space:nowrap}
+.tab + .tab{border-left:1px solid var(--line)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.link-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:150px;padding:20px 18px 16px;border:1px solid var(--line);
+  background:var(--white);text-decoration:none;transition:border-color .2s,box-shadow .2s;border-top:4px solid var(--cyan)}
+.link-card:hover{border-color:var(--cyan);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.link-card h3{margin:0;font:700 17px/1.3 var(--font)}
+.link-card .more{align-self:flex-end}
+[role="tabpanel"][hidden]{display:none}
+
+/* ---------- Banner con imagen (estilo "Admisión" uai.cl) ---------- */
+.banner{position:relative;display:flex;align-items:center;min-height:320px;color:var(--white);overflow:hidden;
+  background:#1b1340 url("https://bibliotecas.uai.cl/wp-content/uploads/2026/11/707555c3-57a5-46dd-9d06-7f04e602221e.png") center/cover no-repeat}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15))}
+.banner-inner{position:relative;padding:40px clamp(20px,4vw,56px);max-width:680px}
+.banner h3{font:700 clamp(22px,3vw,30px)/1.2 var(--font-display);margin:0 0 12px}
+.banner h3 span{font-weight:300}
+.banner p{margin:0 0 22px;font-size:16px;color:#e7e7e7}
+
+/* ---------- Carruseles (flechas estilo uai.cl) ---------- */
+.carousel{position:relative}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*16px)/5);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.track > *{scroll-snap-align:start}
+.arrow{position:absolute;top:40%;transform:translateY(-50%);width:44px;height:64px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;opacity:.85}
+.arrow:hover{opacity:1;color:var(--cyan)}
+.arrow svg{width:28px;height:48px}
+.arrow.prev{left:-52px}.arrow.next{right:-52px}
+
+/* Tarjeta de investigación (tarjeta "Noticias" uai.cl) */
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--white);text-decoration:none;color:var(--ink);min-height:100%}
+.card-img{aspect-ratio:16/10;background:#ddd center/cover no-repeat}
+.card-body{display:flex;flex-direction:column;gap:10px;padding:16px;flex:1}
+.card h3{margin:0;font:700 16px/1.3 var(--font);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card p{margin:0;font-size:14px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .by{margin-top:auto;padding-left:10px;border-left:3px solid var(--cyan);font-size:13px;font-weight:500}
+.card .more{align-self:flex-end}
+.card:hover{border-color:var(--cyan)}
+.card:hover h3{color:var(--cyan-dark)}
+
+/* Tarjetas con imagen sobre negro (estilo "Facultades" uai.cl) */
+.tile{position:relative;display:block;aspect-ratio:3/4;background:#333 center/cover no-repeat;color:var(--white);text-decoration:none;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%);transition:background .25s}
+.tile:hover::before{background:linear-gradient(180deg,rgba(0,159,227,.15) 0%,rgba(0,0,0,.9) 100%)}
+.tile span{position:absolute;left:14px;right:14px;bottom:40px;font:700 16px/1.25 var(--font)}
+.tile .more{position:absolute;right:14px;bottom:14px}
+
+/* ---------- Libros nuevos ---------- */
+.new-books{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
+.new-books p{margin:0;color:var(--muted);font-size:16px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.area{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 16px 16px 14px;background:var(--white);border:1px solid var(--line);
+  border-left:5px solid var(--c,var(--cyan));text-decoration:none;font:700 15px/1.2 var(--font);transition:background .2s,color .2s}
+.area:hover{background:var(--c);color:var(--white)}
+.area svg{width:16px;height:16px;flex:none}
+
+/* ---------- Recomendados ---------- */
+.reco{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;align-items:center}
+.reco h3{margin:0;font:700 clamp(22px,2.6vw,28px)/1.2 var(--font-display)}
+.reco .author{display:block;margin:6px 0 18px;font-weight:500;color:var(--muted)}
+.reco p{margin:0 0 24px;color:#33363a;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.who{text-align:center}
+.who img{width:180px;height:180px;border-radius:50%;object-fit:cover;margin:0 auto 14px;background:#ccc}
+.who strong{display:block;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.who span{font-size:13px;color:var(--muted)}
+
+/* ---------- Biblioteca invita ---------- */
+.invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px;border:1px solid var(--line);border-left:5px solid var(--yellow);background:var(--white)}
+.invite h3{margin:0 0 4px;font:700 20px/1.2 var(--font)}
+.invite p{margin:0;color:var(--muted)}
+
+/* ---------- Pie de página (estilo uai.cl) ---------- */
+footer{background:var(--ink);color:var(--white);padding:56px 0 32px;font-size:14px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--cyan)}
+.foot-top .brand-main{font-size:26px}
+.foot-top img{height:52px;width:auto}
+.foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.9fr);gap:32px;padding-top:28px}
+.foot-grid h4{margin:0 0 8px;font:700 16px/1.3 var(--font)}
+.foot-grid p{margin:0 0 4px;color:#d3d5d8}
+.foot-grid a{color:#d3d5d8}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-links a{font-size:13px}
+.foot-links a:hover,.foot-grid p a:hover{color:var(--cyan)}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:36px}
+.foot-bottom .social a{color:var(--white)}
+.foot-bottom img{height:44px;width:auto}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1360px){.arrow.prev{left:-6px}.arrow.next{right:-6px}.arrow{background:rgba(255,255,255,.9);color:var(--ink);height:48px;width:36px}.dark .arrow{background:rgba(0,0,0,.6);color:#fff}}
+@media (max-width:1100px){.track{grid-auto-columns:calc((100% - 3*16px)/4)}}
+@media (max-width:900px){
+  .track{grid-auto-columns:calc((100% - 2*16px)/2.6)}
+  .new-books,.reco{grid-template-columns:1fr;gap:24px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .who{display:flex;align-items:center;gap:16px;text-align:left}
+  .who img{width:96px;height:96px;margin:0}
+}
+@media (max-width:640px){
+  .topbar,.overlay-bar{height:60px}
+  .brand-sub{display:none}
+  .brand-main{font-size:19px}
+  .top-btn{padding:0 12px;font-size:0;letter-spacing:0}
+  .top-btn svg{width:22px;height:22px}
+  .hero{min-height:auto}
+  .hero .wrap{padding-top:56px;padding-bottom:40px}
+  .catalog input{font-size:16px;padding:16px 14px}
+  .catalog button{width:56px}
+  .track{grid-auto-columns:78%}
+  .areas{grid-template-columns:1fr 1fr}
+  .tabs{width:100%}
+  .tab{flex:1;padding:12px 6px;font-size:12px;letter-spacing:.03em}
+  .link-grid{grid-template-columns:1fr;gap:10px}
+  .link-card{min-height:auto;flex-direction:row;align-items:center;gap:16px;padding:16px;border-top-width:1px;border-left:4px solid var(--cyan)}
+  .link-card h3{font-size:16px}
+  .link-card .more{align-self:center;flex:none}
+  .sec{padding:40px 0}
+  .sec-head{flex-wrap:wrap}
+  .foot-grid{grid-template-columns:1fr}
+  .arrow{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://bibliotecas.uai.cl/" aria-label="Bibliotecas UAI, inicio">
+      <span class="brand-main">BIBLIOTECAS</span>
+      <span class="brand-sub">Universidad<br>Adolfo Ibáñez</span>
+    </a>
+    <div class="top-actions">
+      <button class="top-btn" data-open="search" aria-controls="ov-search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        Busca aquí
+      </button>
+      <button class="top-btn" data-open="menu" aria-controls="ov-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+        Menú
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MENÚ SUPERPUESTO ============ -->
+<div class="overlay" id="ov-menu" role="dialog" aria-modal="true" aria-label="Menú principal">
+  <div class="overlay-bar"><div class="wrap">
+    <a class="brand" href="https://bibliotecas.uai.cl/"><span class="brand-main">BIBLIOTECAS</span><span class="brand-sub">Universidad<br>Adolfo Ibáñez</span></a>
+    <button class="top-btn" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>Cerrar
+    </button>
+  </div></div>
+  <div class="overlay-body"><div class="wrap">
+    <ul class="menu-main">
+      <li><a href="https://bibliotecas.uai.cl/">Inicio</a></li>
+      <li><a href="https://bibliotecas.uai.cl/servicios/">Servicios</a></li>
+      <li><a href="https://bibliotecas.uai.cl/recursos-de-la-biblioteca/">Recursos de la biblioteca</a></li>
+      <li><a href="https://bibliotecas.uai.cl/investigacion/">Investigación</a></li>
+      <li><a href="https://bibliotecas.uai.cl/biblioteca-invita/">Biblioteca invita</a></li>
+      <li><a href="https://bibliotecas.uai.cl/staff-y-horarios/">Staff, horario y bibliotecas</a></li>
+      <li><a href="https://bibliotecas.uai.cl/normativas/">Normativas</a></li>
+    </ul>
+    <ul class="menu-sub">
+      <li><a href="#a-un-click" data-close data-tab="alumnos">A un click: Alumnos</a></li>
+      <li><a href="#a-un-click" data-close data-tab="profesores">A un click: Profesores</a></li>
+      <li><a href="#a-un-click" data-close data-tab="investigadores">A un click: Investigadores</a></li>
+      <li><a href="mailto:biblioteca@uai.cl">biblioteca@uai.cl</a></li>
+      <li><a href="https://www.uai.cl/">Universidad Adolfo Ibáñez</a></li>
+    </ul>
+    <div class="social" aria-label="Redes sociales">
+      <a href="https://www.facebook.com/uai.biblioteca/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z"/></svg></a>
+      <a href="https://www.instagram.com/uai_bibliotecas" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://twitter.com/UAI_Bibliotecas" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+      <a href="https://www.youtube.com/bibliotecauai" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============ BÚSQUEDA EN EL SITIO ============ -->
+<div class="overlay" id="ov-search" role="dialog" aria-modal="true" aria-label="Buscar en el sitio">
+  <div class="overlay-bar"><div class="wrap">
+    <a class="brand" href="https://bibliotecas.uai.cl/"><span class="brand-main">BIBLIOTECAS</span><span class="brand-sub">Universidad<br>Adolfo Ibáñez</span></a>
+    <button class="top-btn" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>Cerrar
+    </button>
+  </div></div>
+  <div class="overlay-body"><div class="wrap search-panel">
+    <h2>¿Qué estás buscando?</h2>
+    <form class="catalog" role="search" method="get" action="https://bibliotecas.uai.cl/">
+      <label class="sr-only" for="site-q">Buscar en el sitio de Bibliotecas UAI</label>
+      <input id="site-q" type="search" name="s" placeholder="Buscar en el sitio de la Biblioteca">
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    </form>
+  </div></div>
+</div>
+
+<main>
+
+<!-- ============ HERO + CATÁLOGO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <span class="kicker y">Bibliotecas UAI</span>
+    <h1 id="hero-title">Encuentra un libro, un autor, un artículo o un tema</h1>
+    <form class="catalog" name="searchForm" role="search" method="get" action="https://bibliotecasuai.primo.exlibrisgroup.com/discovery/search" id="primo-form">
+      <input type="hidden" name="institution" value="56UAI_INST">
+      <input type="hidden" name="vid" value="56UAI_INST:56UAI_INST">
+      <input type="hidden" name="tab" value="LibraryCatalog">
+      <input type="hidden" name="search_scope" value="MyInstitution">
+      <input type="hidden" name="lang" value="es">
+      <input type="hidden" name="query" id="primoQuery">
+      <label class="sr-only" for="primoQueryTemp">Buscar en el catálogo</label>
+      <input id="primoQueryTemp" type="search" placeholder="Buscar en el catálogo de Bibliotecas UAI" autocomplete="off">
+      <button type="submit" aria-label="Buscar en el catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    </form>
+    <div class="hero-click">
+      <strong>A un click</strong>
+      <a href="#a-un-click" data-tab="alumnos">Alumnos</a>
+      <a href="#a-un-click" data-tab="profesores">Profesores</a>
+      <a href="#a-un-click" data-tab="investigadores">Investigadores</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A UN CLICK ============ -->
+<section class="sec" id="a-un-click" aria-labelledby="click-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="sec-title" id="click-title"><b>A un</b> click</h2></div>
+    <div class="tabs" role="tablist" aria-label="Accesos por perfil">
+      <button class="tab" role="tab" id="t-alumnos" aria-controls="p-alumnos" aria-selected="true">Alumnos</button>
+      <button class="tab" role="tab" id="t-profesores" aria-controls="p-profesores" aria-selected="false" tabindex="-1">Profesores</button>
+      <button class="tab" role="tab" id="t-investigadores" aria-controls="p-investigadores" aria-selected="false" tabindex="-1">Investigadores</button>
+    </div>
+
+    <div class="link-grid" role="tabpanel" id="p-alumnos" aria-labelledby="t-alumnos">
+      <a class="link-card" href="https://bibliotecas.uai.cl/servicios/referencia/"><h3>Pregúntale a un bibliotecólogo</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/recursos-de-la-biblioteca/biblioteca-digital/"><h3>Biblioteca Digital (Syllabus DER y FIC)</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/recursos-y-servicios-online-de-bibliotecas-uai/"><h3>Recursos y servicios online</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/recursos-de-la-biblioteca/libros-por-tematica/"><h3>Literatura recreativa</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://webc.uai.cl/"><h3>Reservar sala de estudio</h3><span class="more">Saber +</span></a>
+    </div>
+    <div class="link-grid" role="tabpanel" id="p-profesores" aria-labelledby="t-profesores" hidden>
+      <a class="link-card" href="https://bibliotecas.uai.cl/recursos-y-servicios-online-de-bibliotecas-uai/"><h3>Recursos y servicios online</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/servicios/compra-de-libros/"><h3>Compra de libros</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/servicios/charlas-y-talleres/"><h3>Talleres de la Biblioteca</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/nuevos-libros/"><h3>Libros nuevos</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/servicios/casos-harvard/"><h3>Casos Harvard</h3><span class="more">Saber +</span></a>
+    </div>
+    <div class="link-grid" role="tabpanel" id="p-investigadores" aria-labelledby="t-investigadores" hidden>
+      <a class="link-card" href="https://bibliotecas.uai.cl/investigacion/solicitar-articulos/"><h3>RapidILL. Solicitar artículos</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/investigacion/adi/"><h3>ADI, apoyo personalizado para tu investigación</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/recursos-y-servicios-online-de-bibliotecas-uai/"><h3>Recursos y servicios online</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/recursos-de-la-biblioteca/bases-de-datos/"><h3>Bases de Datos</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://www-webofscience-com.uai.idm.oclc.org/wos/woscc/summary/acc6e216-8b42-44a4-b5c1-3e740c371de3-270cd522/relevance/1"><h3>Web of Science UAI</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/investigacion/biblioteca-para-la-investigacion/"><h3>Biblioteca para la investigación inicial</h3><span class="more">Saber +</span></a>
+      <a class="link-card" href="https://bibliotecas.uai.cl/investigacion/scival-uai/"><h3>SciVal UAI</h3><span class="more">Saber +</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER ¡NUEVO! ============ -->
+<section class="wrap" aria-label="Novedad">
+  <div class="banner">
+    <div class="banner-inner">
+      <span class="kicker y">¡Nuevo!</span>
+      <h3>Web of Science <span>Research Intelligence</span></h3>
+      <p>Analiza la investigación, su impacto y nuevas oportunidades de colaboración.</p>
+      <a class="btn" href="https://bibliotecas.uai.cl/investigacion/web-of-science-research-intelligence-wosri/">Saber +</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ #INVESTIGACIÓN UAI ============ -->
+<section class="sec" aria-labelledby="inv-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="inv-title"><b>#Investigación</b>UAI</h2>
+      <a class="more" href="https://www-webofscience-com.uai.idm.oclc.org/wos/woscc/summary/acc6e216-8b42-44a4-b5c1-3e740c371de3-270cd522/relevance/1">Ver todos +</a>
+    </div>
+    <p class="sec-sub">A noviembre de 2026 encontrarás 5.056 artículos UAI indexados en Web of Science.</p>
+    <div class="carousel">
+      <button class="arrow prev" aria-label="Anterior"><svg viewBox="0 0 14 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 2 12l10 10"/></svg></button>
+      <div class="track" tabindex="0" aria-label="Artículos de investigación UAI">
+        <a class="card" href="https://resonancias.uc.cl/n-58/fernandes-cristina-y-judith-ortega-eds-musica-en-las-cortes-ibericas-1700-1834-ceremonial-artes-del-espectaculo-y-representacion-del-poder-madrid-sociedad-espanola-de-musicologia-2023-619-p/"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2026/08/Laura-Fahrenkrog.jpg)"></div><div class="card-body"><h3>Fernandes, Cristina y Judith Ortega, eds. Música en las cortes ibéricas (1700-1834)</h3><p>Las artes de la representación escénica en lo musical florecieron en el mundo ibérico a lo largo del siglo XVIII gracias a, entre otros factores, alianzas políticas…</p><span class="by">Laura Fahrenkrog</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://analesliteraturachilena.letras.uc.cl/index.php/alch/article/view/106598"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2026/04/Alida-Mayne-Nicholls.jpg)"></div><div class="card-body"><h3>Una exploración de la relación con el paisaje en la escritura de viajes por Italia</h3><p>El presente artículo analiza tres textos que la poeta chilena Gabriela Mistral escribió sobre Italia: “Nápoles”, “Florencia” y “Cavi”, publicados en 1924, 1925 y 1930…</p><span class="by">Alida Mayne-Nicholls</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://revistas.uexternado.edu.co/challenge"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2021/02/alberto-pino.jpg)"></div><div class="card-body"><h3>The Control of Coercion in Civil Liability Remedies</h3><p>The paper argues that some private law remedies are more coercive than others. It is suggested that remedies can be classified according to their coerciveness.</p><span class="by">Alberto Pino</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://www.mdpi.com/2075-4698/16/3/86"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2020/05/viviana-fernandez.jpg)"></div><div class="card-body"><h3>Peer Influence and Individual Motivations in Global Small Business Adaptation</h3><p>This research challenges the macro-centric narrative of crisis management by examining the socially embedded responses of small business owners during the global COVID-19 pandemic.</p><span class="by">Viviana Fernandez</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://link-springer-com.uai.idm.oclc.org/article/10.1186/s40359-026-04315-w"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2026/04/Tamara-Cavalieri-Ortiz.jpg)"></div><div class="card-body"><h3>From executive control to social emotions: mediation analysis of theory of mind</h3><p>Complex social emotions such as envy and Schadenfreude require the integration of high-level cognitive processes, particularly Executive Functions (EFs) and Theory of Mind…</p><span class="by">Tamara Cavalieri Ortiz</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://www-sciencedirect-com.uai.idm.oclc.org/science/article/pii/S0272771425004834"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2021/08/Bernardo-Broitman.jpg)"></div><div class="card-body"><h3>Climatic forcing modulates non-stationary environmental synchrony in shellfish populations</h3><p>Coupled fluctuations between ecological and environmental processes — i.e., synchrony — have been documented in marine ecosystems across multiple spatial and temporal scales.</p><span class="by">Bernardo Broitman</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://www-sciencedirect-com.uai.idm.oclc.org/science/article/pii/S0379711225002528"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2020/05/pedro-reszka.jpg)"></div><div class="card-body"><h3>Understanding the role of buoyancy and inertia in wind-aided vegetative fires</h3><p>The combined effects of buoyancy and inertia forces are studied for wind-aided vegetative fires. Two fuels — Pinus palustris (PP) and Pinus rigida (PR) — are tested at five…</p><span class="by">Pedro Reszka</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://link-springer-com.uai.idm.oclc.org/article/10.1007/s10657-025-09833-3"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/Julio-Riutort-.jpg)"></div><div class="card-body"><h3>The effects of audit firm rotations and retentions: an event study in Chile</h3><p>We study markets’ reactions towards securities issued by firms that announce an external auditor’s retention instead of an external auditor’s rotation.</p><span class="by">Julio Riutort</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://www-sciencedirect-com.uai.idm.oclc.org/science/article/pii/S1570677X25000292"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/francisca-perez.jpg)"></div><div class="card-body"><h3>Sleep hours fall as income rises: Macro and micro evidence on sleep inequality</h3><p>People spend about a third of their lives sleeping. Our paper utilizes detailed time-use data to study sleep inequality by income.</p><span class="by">Francisca Pérez</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://link-springer-com.uai.idm.oclc.org/article/10.1007/s11846-025-00839-4"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/sebastian-uriarte.jpg)"></div><div class="card-body"><h3>Artificial intelligence technologies and entrepreneurship: a hybrid literature review</h3><p>The disruptive potential of artificial intelligence (AI) technologies involves creating new entrepreneurial opportunities and reshaping the entrepreneurial process.</p><span class="by">Sebastián Uriarte</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://www.mdpi.com/2077-1444/16/2/159"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2020/05/cristobal-bellolio.jpg)"></div><div class="card-body"><h3>What the New Atheists (and, for That Matter, Creationists Too) Got Right</h3><p>The reception of the so-called New Atheism in the 2000s in the intellectual community was harsh…</p><span class="by">Cristóbal Bellolio</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://www-sciencedirect-com.uai.idm.oclc.org/science/article/pii/S0304397525001677"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2020/05/eric-goles.jpg)"></div><div class="card-body"><h3>Dynamical stability of threshold networks over undirected signed graphs</h3><p>In this paper, we explore the dynamics of threshold networks on undirected signed graphs.</p><span class="by">Eric Goles</span><span class="more">Leer +</span></div></a>
+        <a class="card" href="https://www-sciencedirect-com.uai.idm.oclc.org/science/article/pii/S0011916425003741"><div class="card-img" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2021/02/Shahriyar-Nasirov.jpg)"></div><div class="card-body"><h3>Advances in integrated membrane processes for sustainable lithium extraction</h3><p>The lithium market, driven by major players and varied extraction sources, is projected to see significant demand growth in the coming decades.</p><span class="by">Shahriyar Nasirov</span><span class="more">Leer +</span></div></a>
+      </div>
+      <button class="arrow next" aria-label="Siguiente"><svg viewBox="0 0 14 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 2 10 10L2 22"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIBROS NUEVOS ============ -->
+<section class="sec soft" aria-labelledby="nuevos-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="sec-title" id="nuevos-title"><b>Libros</b> nuevos</h2></div>
+    <div class="new-books">
+      <p>Todos los meses las Bibliotecas UAI incorporan nuevos títulos a la colección, conoce cuáles son.</p>
+      <div class="areas">
+        <a class="area" style="--c:var(--artes)" href="https://bibliotecas.uai.cl/nuevos-libros/#Artes_Liberales">Artes Liberales<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--bib)" href="https://bibliotecas.uai.cl/nuevos-libros/#Biblioteca">Biblioteca<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--com)" href="https://bibliotecas.uai.cl/nuevos-libros/#Comunicaciones">Comunicaciones<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--der)" href="https://bibliotecas.uai.cl/nuevos-libros/#Derecho">Derecho<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--dis)" href="https://bibliotecas.uai.cl/nuevos-libros/#Dise_o">Diseño<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--gob)" href="https://bibliotecas.uai.cl/nuevos-libros/#Gobierno">Gobierno<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--ing)" href="https://bibliotecas.uai.cl/nuevos-libros/#Ingenier_a">Ingeniería<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--neg)" href="https://bibliotecas.uai.cl/nuevos-libros/#Negocios">Negocios<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+        <a class="area" style="--c:var(--psi)" href="https://bibliotecas.uai.cl/nuevos-libros/#Psicolog_a">Psicología<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMENDADOS ============ -->
+<section class="sec" aria-labelledby="reco-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="reco-title"><b>Recomendados</b> de la Biblioteca</h2>
+      <a class="more" href="https://bibliotecas.uai.cl/libros-recomendados/">Ver todos +</a>
+    </div>
+    <div class="reco">
+      <div>
+        <h3>La vida privada de los árboles</h3>
+        <span class="author">Alejandro Zambra</span>
+        <p>La historia sigue a Julián, quien pasa una extensa noche en vela cuidando a su hijastra, Daniela, mientras espera que vuelva a su esposa Verónica. Para entretener a la pequeña, le cuenta una diversidad de relatos que improvisa en el momento, pero no logra dejar de pensar en qué le habrá ocurrido a Verónica para que no haya llegado todavía, y siendo ya de madrugada. En medio de todo lo que sobrepiensa, surgen recuerdos de la vida de Julián, y un sinfín de posibilidades sobre el futuro de su familia ante la ausencia de su mujer, dejando ver su inquietud por lo que podría ocurrir en el caso de que finalmente no vuelva. Esta es una novela que nos habla de las relaciones, la familia, y la inseguridad del mañana; no es una historia con grandes acontecimientos, pero construye a través de la cotidianeidad una enorme profundidad emocional.</p>
+        <a class="btn" href="https://bibliotecas.uai.cl/libros-recomendados/">Ver todos los recomendados</a>
+      </div>
+      <div class="who">
+        <img src="https://bibliotecas.uai.cl/wp-content/uploads/2025/04/mayra-carrasco.jpg" alt="Mayra Carrasco" loading="lazy">
+        <div><strong>Mayra Carrasco</strong><span>Asistente de Biblioteca, edificio F</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIBROS POR TEMÁTICA ============ -->
+<section class="sec dark" aria-labelledby="tema-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="tema-title"><b>Libros</b> por temática</h2>
+      <a class="more" href="https://bibliotecas.uai.cl/recursos-de-la-biblioteca/libros-por-tematica/">Ver todas +</a>
+    </div>
+    <div class="carousel">
+      <button class="arrow prev" aria-label="Anterior"><svg viewBox="0 0 14 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 2 12l10 10"/></svg></button>
+      <div class="track" tabindex="0" aria-label="Temáticas">
+        <a class="tile" href="https://bibliotecas.uai.cl/ciencia-ficcion/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/ciencia-ficcion-700x467.jpg)"><span>Fantasía y Ciencia ficción</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/miscelaneos/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/miscelaneo-700x467.jpg)"><span>Misceláneos</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/clasicos/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/clasicos-1-700x467.jpg)"><span>Clásicos</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/policiaca/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/policiaca-700x467.jpg)"><span>Policíaca</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/poesia/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/poesia-700x467.jpg)"><span>Poesía</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/comic-y-novela-grafica/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/novela-grafica-700x467.jpg)"><span>Cómic y novela gráfica</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/english-corner/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/english-corner-700x467.jpg)"><span>English corner</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/chilenos/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/chilenos-700x467.jpg)"><span>Chilenos</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/libros-llevados-al-cine/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/llevados-al-cine-700x467.jpg)"><span>Llevados al cine</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/core-uai/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/core-700x467.jpg)"><span>Core UAI</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/divulgacion-cientifica/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/divulgacion-cientifica-700x467.jpg)"><span>Divulgación científica</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/biblioteca-para-la-investigacion/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/investigacion-700x467.jpg)"><span>Investigación inicial</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/libros-infantiles/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/infantil-700x467.jpg)"><span>Libros infantiles</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/latinoamericanos/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/latinoamericanos-1-700x467.jpg)"><span>Latinoamericanos</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/terror-y-misterio/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/terror-700x467.jpg)"><span>Terror y misterio</span><b class="more">Saber +</b></a>
+        <a class="tile" href="https://bibliotecas.uai.cl/best-sellers/" style="background-image:url(https://bibliotecas.uai.cl/wp-content/uploads/2025/07/best-sellers-700x467.jpg)"><span>Best sellers</span><b class="more">Saber +</b></a>
+      </div>
+      <button class="arrow next" aria-label="Siguiente"><svg viewBox="0 0 14 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 2 10 10L2 22"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIBLIOTECA INVITA ============ -->
+<section class="sec" aria-labelledby="invita-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="sec-title" id="invita-title"><b>Biblioteca</b> invita</h2></div>
+    <div class="invite">
+      <h3>Próximos eventos</h3>
+      <a class="btn" href="https://bibliotecas.uai.cl/biblioteca-invita/">Ver todas las actividades</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIE DE PÁGINA ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="brand-main">BIBLIOTECAS UAI</span>
+      <img src="https://bibliotecas.uai.cl/wp-content/uploads/2022/08/acreditacion.png" alt="Universidad acreditada" loading="lazy">
+    </div>
+    <div class="foot-grid">
+      <div>
+        <h4>Biblioteca Pregrado Santiago</h4>
+        <p>Diagonal Las Torres 2640, Edificio A, Peñalolén</p>
+        <p><a href="tel:+56223311537">(56 2) 2331 1537</a> – 73</p>
+        <p>Edificio F, Peñalolén</p>
+        <p><a href="tel:+56223311020">(56 2) 2331 1020</a> – 1265</p>
+      </div>
+      <div>
+        <h4>Biblioteca Postgrado Santiago</h4>
+        <p>Diagonal Las Torres 2640, Edificio C, Peñalolén</p>
+        <p><a href="tel:+56223311202">(56 2) 2331 1202</a></p>
+      </div>
+      <div>
+        <h4>Biblioteca Viña del Mar</h4>
+        <p>Avda. Padre Hurtado 750, Viña del Mar</p>
+        <p><a href="tel:+56322503792">(56 32) 250 3792</a> – 95</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="https://bibliotecas.uai.cl/staff-y-horarios/">Staff, horario y bibliotecas</a></li>
+        <li><a href="https://bibliotecas.uai.cl/biblioteca-invita/">Biblioteca invita</a></li>
+        <li><a href="https://bibliotecas.uai.cl/normativas/">Normativas</a></li>
+        <li><a href="mailto:biblioteca@uai.cl">biblioteca@uai.cl</a></li>
+        <li><a href="https://www.uai.cl/etica-y-cumplimiento/terminos-y-condiciones/">Términos y condiciones</a></li>
+        <li><a href="https://www.uai.cl/">uai.cl</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <div class="social" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/uai.biblioteca/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z"/></svg></a>
+        <a href="https://www.instagram.com/uai_bibliotecas" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://twitter.com/UAI_Bibliotecas" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+        <a href="https://www.youtube.com/bibliotecauai" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a>
+      </div>
+      <img src="https://bibliotecas.uai.cl/wp-content/themes/biblioteca/img/pensar-con-libertad.png" alt="Pensar con libertad" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Búsqueda en el catálogo Primo (mismo formato que el sitio actual)
+  var f=document.getElementById('primo-form');
+  f.addEventListener('submit',function(e){
+    var t=document.getElementById('primoQueryTemp').value.trim();
+    if(!t){e.preventDefault();return;}
+    document.getElementById('primoQuery').value='any,contains,'+t;
+  });
+
+  // Menú y búsqueda superpuestos
+  var lastBtn=null;
+  function openOv(id,btn){var o=document.getElementById(id);o.classList.add('open');document.body.style.overflow='hidden';
+    if(btn){btn.setAttribute('aria-expanded','true');lastBtn=btn;}
+    var first=o.querySelector('input[type=search]')||o.querySelector('[data-close]');first&&first.focus();}
+  function closeAll(){document.querySelectorAll('.overlay.open').forEach(function(o){o.classList.remove('open')});
+    document.body.style.overflow='';document.querySelectorAll('[aria-expanded]').forEach(function(b){b.setAttribute('aria-expanded','false')});
+    lastBtn&&lastBtn.focus();}
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openOv('ov-'+b.dataset.open,b)})});
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeAll)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+
+  // Pestañas "A un click"
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function select(name){tabs.forEach(function(t){var on=t.id==='t-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t.id.slice(2))});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+      var n=tabs[(i+d+tabs.length)%tabs.length];select(n.id.slice(2));n.focus();});
+  });
+  document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){select(a.dataset.tab)})});
+
+  // Carruseles
+  document.querySelectorAll('.carousel').forEach(function(c){
+    var tr=c.querySelector('.track');
+    c.querySelector('.prev').addEventListener('click',function(){tr.scrollBy({left:-tr.clientWidth*0.8,behavior:'smooth'})});
+    c.querySelector('.next').addEventListener('click',function(){tr.scrollBy({left:tr.clientWidth*0.8,behavior:'smooth'})});
+  });
+})();
+</script>
+</body>
+</html>
