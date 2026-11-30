@@ -1,22 +1,29 @@
-# Web Bibliotecas UAI — prototipo v2
+# Web Bibliotecas UAI — prototipo v3
 
 Rediseño de la página de inicio de [bibliotecas.uai.cl](https://bibliotecas.uai.cl/) que **mantiene su contenido**
-y adopta la **línea visual de la UAI**: negro dominante, plateado y gris, con el celeste como único acento.
+y adopta la **línea visual de la UAI**: fondo blanco como base, plateado, gris y negro de apoyo, con el celeste como único acento.
+Incluye **modo oscuro opcional** (botón sol/luna); por defecto la página siempre abre en claro.
 
 Abrir `index.html` en el navegador. Es un solo archivo (HTML + CSS + JS), sin librerías externas.
 Las imágenes se cargan directamente desde bibliotecas.uai.cl.
 
 ## Paleta
 
-| Uso | Color |
-|---|---|
-| Fondo dominante | Negro `#0A0B0D`, grafito `#15171A` |
-| Plateado (títulos metálicos, sección clara) | `#EEF0F2` → `#C9CCD1` → `#9EA3AA` |
-| Gris (textos secundarios) | `#8E939A` |
-| Acento UAI (botones, indicadores) | Celeste `#009FE3` (`#5CC8F5` sobre negro, `#006F9F` sobre plateado) |
-| Áreas (Libros nuevos) | Se mantienen los colores de cada área |
+| Uso | Claro (por defecto) | Oscuro (opcional) |
+|---|---|---|
+| Fondo | Blanco `#FFFFFF`, gris suave `#F4F5F7` | `#0E0F11`, `#15171A` |
+| Sección plateada | `#F8F9FA` → `#E1E4E8` | `#1B1D21` → `#16181B` |
+| Títulos y texto | Negro `#111316`, gris `#3D4249` / `#6B7078` | `#F2F3F5`, `#C4C8CE` / `#8E939A` |
+| Acento UAI | Celeste `#009FE3` (texto `#0072A8`) | Celeste `#009FE3` (texto `#5CC8F5`) |
+| Áreas (Libros nuevos) | Se mantienen los colores de cada área | Igual |
 
-El amarillo anterior se reemplazó por el celeste.
+- La vitrina y el pie de página son las únicas bandas siempre oscuras, para dar contraste sin que todo sea negro.
+- El nombre «Bibliotecas UAI» nunca va en celeste. Los títulos y la marca van en color sólido, sin degradados metálicos.
+
+## Tipografía
+
+- **Segoe UI** en toda la página (en Windows). En Mac/iPhone se usa la fuente del sistema, de diseño muy similar.
+- Todos los títulos en **negrita**. El contraste dentro de un título se hace con color (negro + gris), no con grosor.
 
 ## Efectos
 
@@ -38,7 +45,6 @@ El amarillo anterior se reemplazó por el celeste.
 
 ## Notas
 
-- Tipografías: Montserrat y Roboto (Google Fonts) como sustitutas de las fuentes corporativas con licencia.
 - Los logotipos están como texto. Se reemplazan por los archivos oficiales al llevarlo al sitio.
 - El sitio actual es WordPress (tema `biblioteca`): este HTML sirve como maqueta para adaptar ese tema.
 - Hallazgos en el sitio actual:
