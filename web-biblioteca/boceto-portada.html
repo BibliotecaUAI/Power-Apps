@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibliotecas UAI · Boceto portada</title>
+<meta name="description" content="Boceto de la primera parte de la portada de Bibliotecas UAI: pasillo animado, fondo perlado, vitrina activa y menú inferior.">
+<style>
+/* ==========================================================
+   Boceto · primera parte de la portada
+   Fondo perlado plateado · pasillo animado · vitrina activa
+   Menú flotante inferior que acompaña la navegación
+   ========================================================== */
+:root{
+  --pearl-1:#fbfbfd; --pearl-2:#f1f3f6; --pearl-3:#e6e9ee; --pearl-4:#d7dce3;
+  --ink:#16191c; --ink-2:#454b53; --muted:#6d737b;
+  --line:rgba(22,25,28,.09); --line-2:rgba(22,25,28,.16);
+  --glass:rgba(255,255,255,.62); --glass-2:rgba(255,255,255,.82);
+  --accent:#009fe3; --accent-ink:#0070a5; --accent-soft:rgba(0,159,227,.1);
+  --ok:#0a8f5a;
+  --sh-1:0 1px 2px rgba(22,25,28,.05),0 8px 20px -10px rgba(22,25,28,.18);
+  --sh-2:0 2px 6px rgba(22,25,28,.05),0 24px 50px -24px rgba(22,25,28,.32);
+  --font:"Segoe UI","Segoe UI Variable Text",-apple-system,BlinkMacSystemFont,system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-d:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --wrap:1200px; --gutter:clamp(16px,3.5vw,40px);
+  --ease:cubic-bezier(.2,.75,.2,1); --fast:.22s;
+  --artes:#83368d; --bib:#bb8888; --com:#ef3340; --der:#24559d; --dis:#fcc002; --gob:#2bafaf; --ing:#00adda; --neg:#00a297; --psi:#e9662a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;padding-bottom:110px;
+  /* Fondo perlado: capas suaves de blanco, azul hielo, rosa nácar y plata */
+  background:
+    radial-gradient(90% 60% at 8% 0%,#ffffff 0%,rgba(255,255,255,0) 55%),
+    radial-gradient(70% 55% at 92% 8%,#eaf1f8 0%,rgba(234,241,248,0) 60%),
+    radial-gradient(60% 50% at 70% 60%,#f6eff3 0%,rgba(246,239,243,0) 60%),
+    radial-gradient(70% 60% at 15% 85%,#eef1f5 0%,rgba(238,241,245,0) 60%),
+    linear-gradient(180deg,var(--pearl-1),var(--pearl-2) 60%,var(--pearl-3));
+  background-attachment:fixed;min-height:100vh}
+/* Grano fino de papel + brillo nacarado que se desplaza muy lento */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body::before{opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .57  0 0 0 0 .6  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body::after{opacity:.55;background:conic-gradient(from 210deg at 70% 30%,rgba(255,255,255,0),rgba(214,228,242,.35),rgba(244,226,236,.3),rgba(255,255,255,0),rgba(222,236,230,.25),rgba(255,255,255,0));
+  filter:blur(40px);animation:nacar 28s ease-in-out infinite alternate}
+@keyframes nacar{to{transform:rotate(18deg) scale(1.15)}}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:calc(var(--wrap) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;flex:none}
+
+/* ---------- Barra superior mínima ---------- */
+.top{position:absolute;z-index:20;left:0;right:0;top:0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{font:800 17px/1 var(--font-d);letter-spacing:.05em}
+.brand small{font:600 9.5px/1.25 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-left:12px;border-left:1px solid var(--line-2)}
+.live{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-1);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 13px/1 var(--font);color:var(--ink-2);text-decoration:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.open{background:var(--ok);box-shadow:0 0 0 3px rgba(10,143,90,.18)}
+
+/* ---------- Portada: pasillo animado ---------- */
+.hero{position:relative;min-height:min(760px,100svh);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+#aisle{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(52% 46% at 50% 50%,rgba(250,250,252,.92) 0%,rgba(250,250,252,.6) 55%,rgba(250,250,252,0) 100%),linear-gradient(180deg,rgba(251,251,253,0) 70%,var(--pearl-2) 100%)}
+.hero-in{width:100%;max-width:820px;margin:0 auto;padding:110px var(--gutter) 72px;text-align:center}
+.kick{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--muted);font:600 12.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
+.kick::before,.kick::after{content:"";width:28px;height:1px;background:var(--line-2)}
+h1{margin:0 auto 14px;max-width:22ch;font:700 clamp(30px,4vw,52px)/1.06 var(--font-d);letter-spacing:-.03em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:in .7s var(--ease) forwards;animation-delay:calc(var(--i)*55ms + .15s)}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+.lead{margin:0 auto 28px;max-width:50ch;color:var(--ink-2);font-size:17px;opacity:0;animation:in .7s var(--ease) .65s forwards}
+.finder{display:flex;align-items:center;gap:6px;max-width:740px;margin:0 auto;padding:6px;border-radius:999px;text-align:left;
+  background:var(--glass-2);border:1px solid rgba(255,255,255,.95);box-shadow:var(--sh-2),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  opacity:0;animation:in .7s var(--ease) .8s forwards;transition:box-shadow var(--fast)}
+.finder:focus-within{box-shadow:var(--sh-2),0 0 0 4px var(--accent-soft)}
+.scope{display:flex;flex:none;padding:3px;border-radius:999px;background:rgba(22,25,28,.05)}
+.scope label{position:relative;cursor:pointer}
+.scope input{position:absolute;opacity:0}
+.scope span{display:block;padding:9px 14px;border-radius:999px;font:600 13.5px/1 var(--font);color:var(--muted);transition:background var(--fast),color var(--fast)}
+.scope input:checked + span{background:#fff;color:var(--ink);box-shadow:var(--sh-1)}
+.finder input[type=search]{flex:1;min-width:0;border:0;background:transparent;padding:12px 10px;font-size:17px}
+.finder input[type=search]:focus{outline:none}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--accent);color:#fff;font:600 15px/1 var(--font);text-decoration:none;transition:transform var(--fast) var(--ease),box-shadow var(--fast)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(0,159,227,.8)}
+.intents{margin-top:26px;opacity:0;animation:in .7s var(--ease) .95s forwards}
+.intents p{margin:0 0 10px;font:600 13px/1 var(--font);color:var(--muted)}
+.intent-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.intent{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--ink);font:600 14px/1 var(--font);
+  background:var(--glass);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:transform var(--fast) var(--ease),box-shadow var(--fast),border-color var(--fast)}
+.intent:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(--accent)}
+.intent svg{width:17px;height:17px;color:var(--accent-ink)}
+.motion{position:absolute;right:var(--gutter);bottom:20px;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--glass);color:var(--muted);font:600 12.5px/1 var(--font);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.motion:hover{color:var(--ink)}
+.motion svg{width:14px;height:14px}
+
+/* ---------- Vitrina activa ---------- */
+.vitrina{position:relative;padding:28px 0 64px}
+.v-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.v-head h2{margin:0;font:700 clamp(24px,2.4vw,32px)/1.15 var(--font-d);letter-spacing:-.02em}
+.v-head .k{display:block;margin-bottom:8px;color:var(--muted);font:600 12.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase}
+.tabs{position:relative;display:inline-flex;padding:4px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#fff;box-shadow:var(--sh-1);transition:transform .32s var(--ease),width .32s var(--ease)}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 16px;border-radius:999px;color:var(--muted);font:600 14px/1 var(--font);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.stage{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:22px;width:max-content;padding:14px 0 26px;will-change:transform;cursor:grab;-webkit-user-select:none;user-select:none}
+.track.drag{cursor:grabbing}
+.track.swap{animation:swap .45s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateX(30px)}}
+.bk{flex:none;width:150px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
+.bk .cv{position:relative;width:150px;height:225px;border-radius:8px;overflow:hidden;background:var(--pearl-3) center/cover no-repeat;
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 30px -16px rgba(22,25,28,.5);transition:transform .35s var(--ease),box-shadow .35s}
+.bk .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18) 0,transparent 5%,rgba(255,255,255,.18) 7%,transparent 12%),linear-gradient(160deg,rgba(255,255,255,.2),transparent 40%)}
+.bk .cv i{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,transparent)}
+.bk:hover .cv{transform:translateY(-8px) rotate(-1deg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 28px 40px -18px rgba(22,25,28,.55)}
+.bk strong{font:600 14px/1.3 var(--font);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bk span{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bk small{font:600 11.5px/1.2 var(--font);color:var(--accent-ink)}
+.bk.tema{width:200px}.bk.tema .cv{width:200px;height:260px;border-radius:14px}
+.bk.tema .cv b{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;color:#fff;font:700 16px/1.2 var(--font-d)}
+.bk.tema .cv::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.72))}
+.v-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font:600 13px/1 var(--font);color:var(--ink-2);cursor:pointer}
+.play .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1.2s steps(2) infinite}
+.play[aria-pressed="false"] .pulse{animation:none;background:var(--muted)}
+@keyframes blink{50%{opacity:.25}}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);font:600 14px/1 var(--font);text-decoration:none}
+.more svg{width:15px;height:15px}
+
+/* ---------- Menú flotante inferior ---------- */
+.dock{position:fixed;z-index:50;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:22px;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);box-shadow:0 2px 6px rgba(22,25,28,.06),0 20px 44px -16px rgba(22,25,28,.35),inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);transition:transform .35s var(--ease)}
+.dock .ind{position:absolute;top:6px;bottom:6px;left:0;border-radius:16px;background:var(--ink);transition:transform .35s var(--ease),width .35s var(--ease)}
+.dock a,.dock button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:76px;height:56px;padding:0 10px;border:0;border-radius:16px;
+  background:none;color:var(--ink-2);text-decoration:none;font:600 11.5px/1 var(--font);cursor:pointer;transition:color var(--fast)}
+.dock a:hover,.dock button:hover{color:var(--ink)}
+.dock .on{color:#fff}
+.dock .on:hover{color:#fff}
+.dock svg{width:21px;height:21px}
+.dock .sep{width:1px;height:28px;background:var(--line-2);margin:0 4px}
+.dock kbd{position:absolute;top:6px;right:8px;font:600 9px/1 var(--font);color:var(--muted)}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:640px){
+  .brand small{display:none}
+  .live{height:30px;padding:0 10px;font-size:12px}
+  .live .t{display:none}
+  .hero{min-height:auto}
+  .hero-in{padding:96px var(--gutter) 56px}
+  h1{font-size:27px}
+  .lead{font-size:16px}
+  .finder{flex-wrap:wrap;border-radius:22px;padding:8px}
+  .finder .btn{margin-left:auto;height:40px;padding:0 16px}
+  .finder input[type=search]{order:3;flex-basis:100%;padding:12px 8px 6px;font-size:16px}
+  .intent-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 calc(var(--gutter)*-1);padding:2px var(--gutter) 6px;scrollbar-width:none}
+  .intent-row::-webkit-scrollbar{display:none}
+  .intent{flex:none}
+  .motion{display:none}
+  .tabs{width:100%}.tabs button{flex:1;padding:10px 6px;font-size:13px}
+  .bk{width:124px}.bk .cv{width:124px;height:186px}
+  .bk.tema{width:160px}.bk.tema .cv{width:160px;height:210px}
+  .dock{left:10px;right:10px;transform:none;justify-content:space-between}
+  .dock a,.dock button{min-width:0;flex:1;padding:0 2px;font-size:10.5px}
+  .dock .sep,.dock kbd,.dock .opt{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  h1 .w,.lead,.finder,.intents{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M4 12h3l3-3 4 1 4-3 2 2-5 5-3-1-3 3H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-room" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html#/" aria-label="Bibliotecas UAI, inicio"><b>BIBLIOTECAS</b><small>Universidad<br>Adolfo Ibáñez</small></a>
+    <a class="live" href="index.html#/staff-y-horarios/" id="live"><i class="dot"></i><span id="live-t">Horario de hoy</span></a>
+  </div>
+</header>
+
+<main>
+<!-- ============ PORTADA: pasillo de estanterías animado ============ -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <canvas id="aisle" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <span class="kick" style="animation:in .6s var(--ease) both">Bibliotecas UAI</span>
+    <h1 id="hero-title" aria-label="Encuentra un libro, un autor, un artículo o un tema"></h1>
+    <p class="lead">El catálogo, las bases de datos y los servicios de las Bibliotecas UAI, en un solo lugar.</p>
+    <form class="finder" id="finder" role="search">
+      <div class="scope" role="radiogroup" aria-label="Dónde buscar">
+        <label><input type="radio" name="scope" value="catalogo" checked><span>Catálogo</span></label>
+        <label><input type="radio" name="scope" value="sitio"><span>Sitio</span></label>
+      </div>
+      <label class="sr-only" for="q">Término de búsqueda</label>
+      <input id="q" type="search" placeholder="Ej.: Gabriela Mistral, inteligencia artificial…" autocomplete="off">
+      <button class="btn" type="submit"><svg class="i" style="width:18px;height:18px"><use href="#i-search"/></svg>Buscar</button>
+    </form>
+    <div class="intents">
+      <p>¿Qué quieres hacer hoy?</p>
+      <div class="intent-row">
+        <a class="intent" href="index.html#/servicios/prestamos/"><svg><use href="#i-book"/></svg>Pedir o renovar un libro</a>
+        <a class="intent" href="https://webc.uai.cl/" target="_blank" rel="noopener"><svg><use href="#i-room"/></svg>Reservar una sala</a>
+        <a class="intent" href="index.html#/recursos-de-la-biblioteca/bases-de-datos/"><svg><use href="#i-db"/></svg>Investigar</a>
+        <a class="intent" href="#vitrina" data-goto="temas"><svg><use href="#i-hand"/></svg>Leer por gusto</a>
+      </div>
+    </div>
+  </div>
+  <button class="motion" id="motion" aria-pressed="true"><svg id="motion-i"><use href="#i-pause"/></svg><span>Pausar animación</span></button>
+</section>
+
+<!-- ============ VITRINA ACTIVA (avanza sola) ============ -->
+<section class="vitrina" id="vitrina" aria-labelledby="vit-title">
+  <div class="wrap">
+    <div class="v-head">
+      <div><span class="k">Vitrina</span><h2 id="vit-title">Descubre tu próxima lectura</h2></div>
+      <div class="tabs" role="tablist" aria-label="Contenido de la vitrina">
+        <span class="ind" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" data-tab="nuevos">Libros nuevos</button>
+        <button role="tab" aria-selected="false" data-tab="temas">Por temática</button>
+        <button role="tab" aria-selected="false" data-tab="reco">Recomendados</button>
+      </div>
+    </div>
+  </div>
+  <div class="stage" id="stage"><div class="track" id="track" aria-live="off"></div></div>
+  <div class="wrap">
+    <div class="v-foot">
+      <button class="play" id="play" aria-pressed="true"><span class="pulse" aria-hidden="true"></span><span id="play-t">Vitrina en movimiento · pausar</span></button>
+      <a class="more" id="v-more" href="index.html#/nuevos-libros/">Ver todos <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ MENÚ FLOTANTE INFERIOR ============ -->
+<nav class="dock" id="dock" aria-label="Navegación principal">
+  <span class="ind" aria-hidden="true"></span>
+  <a href="#inicio" class="on" data-dock><svg><use href="#i-home"/></svg>Inicio</a>
+  <button type="button" data-dock id="dock-search"><kbd>Ctrl K</kbd><svg><use href="#i-search"/></svg>Buscar</button>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#/servicios/" data-dock><svg><use href="#i-hand"/></svg>Servicios</a>
+  <a href="index.html#/recursos-de-la-biblioteca/" data-dock><svg><use href="#i-db"/></svg>Recursos</a>
+  <a href="index.html#/investigacion/" data-dock><svg><use href="#i-flask"/></svg>Investigación</a>
+  <a href="index.html#/staff-y-horarios/" data-dock class="opt"><svg><use href="#i-clock"/></svg>Horarios</a>
+</nav>
+
+<script type="application/json" id="vdata">{"nuevos":[{"t":"Asfalto = La marea de Noirmoutier","a":"Luis Cháves","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.8fc6dc9b.ab97.4132.9aa1.6152361bd1e1&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2024/03/chaves-asfalto-marea-300x400-1.jpg","c":"#83368d"},{"t":"La sociedad del cansancio","a":"Byung-Chul Han","href":"https://uai.overdrive.com/media/10573122?cid=271089","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/08/93438106-1596-45EB-9784-74C1EF0B437CIMG100.jpg","c":"#bb8888"},{"t":"Carmelo : matar dos veces a un mismo hombre","a":"Andrés López Awad","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.277f92e1.786c.4c6d.a9bb.002a6f69d943&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/jcr_content-480x700.jpg","c":"#ef3340"},{"t":"Regulating EU Capital Markets Union","a":"Rüdiger Veil","href":"https://research.ebsco.com/linkprocessor/plink?id=6da97804-6065-3087-8b63-1f5fca9f1099","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/08/31udiVoysL._AC_SY200_QL15_.jpg","c":"#24559d"},{"t":"Abstraction and the Holocaust","a":"Mark Godfrey","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.354417f3.44c1.482a.8690.99f343cfe869&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/02/abst_holocaust.jpg","c":"#fcc002"},{"t":"Deciding who lives : fateful choices in the intensive-care nursery","a":"Renée R. Anspach","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.8d2b0323.57dc.4aed.9c9b.d2b3964d8f53&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/91UlqXcIT-L._AC_UF10001000_QL80_-463x700.jpg","c":"#2bafaf"},{"t":"Leading with AI and analytics : build your data science IQ to drive business value","a":"Eric Anderson","href":"https://search.ebscohost.com/login.aspx?direct=true&bquery=Leading+with+AI+and+Analytics&cli0=FT1&clv0=Y&cli1=FC&clv1=Y&lang=es&type=0&searchMode=And&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/c13045c0dbd05f5bf96f14d3122dc482.webp","c":"#00adda"},{"t":"The Behavioral Economics of Inflation Expectations : Macroeconomics Meets Psychology","a":"Tobias F. Rötheli","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.bb930075.d99e.437d.bb40.ff349287c514&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/e67df9d8fda84b8a776bef362613afbd.webp","c":"#00a297"},{"t":"¿Conoces cómo conoces? Hacia una epistemología de la psicoterapia","a":"Alejando Cifuentes-Muñoz","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.4b29087d.07bb.4982.bd8e.0906d7a45016&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/9789560108920-457x700.jpg","c":"#e9662a"},{"t":"El borde del imperio : redes atlánticas y revolución en el Río de la Plata borbónico","a":"Fabricio Prado","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.8522bfff.38ed.4aba.8b4c.77ab6299fea6&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2024/03/9878451244_9789878451244_2022-11-08_11_12_58.jpg","c":"#83368d"},{"t":"Los inocentes al poder","a":"Daniel Mansuy","href":"https://uai.overdrive.com/media/12024180?cid=271089","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/08/7C0FE178-ED5C-4020-B72A-21AD9D2B1F1DIMG100.jpg","c":"#bb8888"},{"t":"The Bezos blueprint : communication secrets of the world’s greatest salesman","a":"Carmine Gallo","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.dc90f6b3.8356.41ab.99c8.96b0072440ed&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/71RcrAE212L._AC_UF10001000_QL80_-461x700.jpg","c":"#ef3340"},{"t":"Legislación del contrato de arrendamiento de inmuebles urbanos : análisis y propuestas","a":"","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.11fa30b8.09d0.4d1a.a0b7.1a0f0825c1a3&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/legislacion-del-contrato-de-arrendamiento-de-inmuebles-urbanos-analisis-y-propuestas-e1701186474439.jpg","c":"#24559d"},{"t":"Las siete lámparas de la arquitectura","a":"John Ruskin ; traducción: Manuel Crespo y Purificación Mayoral","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.f3726c61.e16c.41ac.8a36.5d2be80530ea&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/02/sietelamparas.jpg","c":"#fcc002"},{"t":"Ethnographic research in the social sciences","a":"Madhulika Sahoo","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.e42bb1d9.9dad.4c14.9ed3.2fd0f1b0f542&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/9781003392774.jpg","c":"#2bafaf"},{"t":"Data Science","a":"John D. Kelleher","href":"https://search.ebscohost.com/login.aspx?direct=true&db=edsjsr&db=edsemr&db=edseee&db=edssbr&db=ir02060a&db=edswst&db=edssjb&db=edsrem&db=edsskl&db=edselb&db=edsely&db=cat09056a&db=edsspo&db=edssmt&db=edsasp&db=nlebk&db=edspdh&db=edsrai&db=edssjs&db=edsmrw&db=edsrmf&db=edselp&db=edshol&bquery=Data+Science+Kelleher&cli0=FT1&clv0=Y&cli1=FC&clv1=Y&lang=es&type=0&searchMode=And&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/71yZfFJDNL._AC_UF10001000_QL80_-509x700.jpg","c":"#00adda"},{"t":"Handbook of economic expectations","a":"Rüdiger Bachmann","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.41411e8b.7638.4dcb.a627.1e75bd85b4ab&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/41mMzSkSwnL.jpg","c":"#00a297"},{"t":"La humanización del espacio urbano","a":"Jan Gehl","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.9e470663.26ac.4f92.a7cf.04fd8900585e&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/71gNPrKkAfL._AC_UF10001000_QL80_-482x700.jpg","c":"#e9662a"},{"t":"Where caciques and mapmakers Met: Border making","a":"Jeffrey Erbig","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.0dda956e.f8d6.4fff.9474.f27651eb8859&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/12/Captura-de-pantalla-2023-12-13-104209.jpg","c":"#83368d"},{"t":"La magia de la persuasión","a":"Pamela Jean Zetina","href":"https://uai.overdrive.com/media/4679692?cid=271089","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/08/C383A7FA-07E8-48F0-8C9D-A1E79C212F64Img400.jpg","c":"#bb8888"},{"t":"La sociedad impaciente : Chile ante el recambio político y la nueva constitución","a":"Eugenio Tironi","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.4f343d72.f284.4e3e.8d95.4bf6469f9724&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/portada_la-sociedad-impaciente_eugenio-tironi_202302131941.jpg","c":"#ef3340"},{"t":"The Three Paths of Justice. Court Proceedings, Arbitration, and Mediation in England","a":"Andrews, Neil","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.86b91617.3489.43f5.8294.e85d7b943d84&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/36bf5ce220887933256e2e00ef45e915.webp","c":"#24559d"},{"t":"El culto moderno a los monumentos : caracteres y origen","a":"Alois Riegl ; traducción de Ana Pérez López","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.428af69f.d2a1.43d1.8c1b.2cb506e07aa7&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/02/elcultomoderno-442x700.jpg","c":"#fcc002"},{"t":"Climate change and liberal priorities","a":"Gideon Calder","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.351b1a24.1121.4bdb.a447.1e4ddac0b9d4&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/9780415453400.jpg","c":"#2bafaf"},{"t":"The Hydrogen Economy: Fundamentals, Technology, Economics","a":"Duncan Seddon","href":"https://uai.overdrive.com/media/9066927","img":"https://bibliotecas.uai.cl/wp-content/uploads/2022/08/64E05CBC-468E-4A02-B0BA-9AE77C559FBEIMG100.jpg","c":"#00adda"},{"t":"Econometrics","a":"Bruce E. Hansen","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.e075c980.91b8.48a4.b550.5eacd0431c8d&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/c310f5f707c690f52ddcf1bd6322bf5a.webp","c":"#00a297"},{"t":"El ego y el fundamento dinámico : una teoría transpersonal del desarrollo humano","a":"Michael Washburn","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.01597ac9.5197.4abb.bd3c.1a28615c2207&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/056b8ad9341bad4809f62b4a5fceff8b.webp","c":"#e9662a"},{"t":"Economía Básica","a":"Sowell, Thomas","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.62428aa2.16dc.4807.81ac.80a16dcbcba3&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/12/Captura-de-pantalla-2023-12-13-101154.jpg","c":"#83368d"},{"t":"Vocabulary and grammar for the toefl test","a":"Ingrid Wisniewska","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.2e92330c.31a0.44da.9edd.b2d8bef265d8&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/01/Toefl-1-1-536x700.jpg","c":"#bb8888"},{"t":"La política vigilada : La comunicación política en el era de Wikileaks","a":"Antoni Gutiérrez-Rubí","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.4f4f0e82.d1f2.4a9b.88e4.bdaa7136f3fc&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/e7d8dac6f719271201c4b45d0a4bbdac.webp","c":"#ef3340"},{"t":"Ius mercatorum : autorregulación y unificación del derecho de los negocios transnacionales","a":"José Carlos Fernández Rozas","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.789139e6.830f.4fdb.811e.68817f01b51f&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/02/Ius-414x700.jpg","c":"#24559d"},{"t":"The Adidas archive : the footwear collection","a":"Christian Habermeier, Sebastian Jäge ; traslation, Isabel Varea-Riley... y otros","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.2332583c.a976.49d4.97f2.88a69f0e4ef6&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/02/Theadidas-700x636.jpg","c":"#fcc002"},{"t":"Climate change and political theory","a":"Catriona McKinnon","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.b1b8aa62.ec92.42b4.9852.46017cc7827f&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/5d9794006ebcda154dbbe6b18d744cd5.webp","c":"#2bafaf"},{"t":"Introduction to Hydrogen Technology","a":"K. S. V. Santhanam, Roman J. Press, Massoud J. Miri, Alla V. Bailey, Gerald A. Takacs","href":"https://uai.overdrive.com/media/3261887","img":"https://bibliotecas.uai.cl/wp-content/uploads/2022/08/E6AA04D2-3A90-491B-BD77-24B60257E407Img100.jpg","c":"#00adda"},{"t":"Probability & statistics for economists","a":"Bruce E. Hansen","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.dcc32a65.38d4.4d27.b695.69d47f446063&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/5d667874f3fd861e3203474694ed092f.webp","c":"#00a297"},{"t":"Helping skills : facilitating exploration, insight, and action","a":"Clara E. Hill","href":"https://search.ebscohost.com/login.aspx?direct=true&db=cat09056a&AN=buai.oai.edge.uai.folio.ebsco.com.fs00001091.075760bc.6fe8.45ae.8f2e.a362b6eb0e55&lang=es&custid=s4793134&groupid=main&profile=eds&authtype=ip,guest","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/11/81gry00npjL._SL1500_-490x700.jpg","c":"#e9662a"}],"temas":[{"t":"Fantasía y Ciencia ficción","href":"index.html#/ciencia-ficcion/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/ciencia-ficcion-700x467.jpg"},{"t":"Misceláneos","href":"index.html#/miscelaneos/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/miscelaneo-700x467.jpg"},{"t":"Clásicos","href":"index.html#/clasicos/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/clasicos-1-700x467.jpg"},{"t":"Policíaca","href":"index.html#/policiaca/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/policiaca-700x467.jpg"},{"t":"Poesía","href":"index.html#/poesia/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/poesia-700x467.jpg"},{"t":"Cómic y novela gráfica","href":"index.html#/comic-y-novela-grafica/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/novela-grafica-700x467.jpg"},{"t":"English corner","href":"index.html#/english-corner/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/english-corner-700x467.jpg"},{"t":"Chilenos","href":"index.html#/chilenos/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/chilenos-700x467.jpg"},{"t":"Llevados al cine","href":"index.html#/libros-llevados-al-cine/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/llevados-al-cine-700x467.jpg"},{"t":"Core UAI","href":"index.html#/core-uai/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/core-700x467.jpg"},{"t":"Divulgación científica","href":"index.html#/divulgacion-cientifica/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/divulgacion-cientifica-700x467.jpg"},{"t":"Investigación inicial","href":"index.html#/biblioteca-para-la-investigacion/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/investigacion-700x467.jpg"},{"t":"Libros infantiles","href":"index.html#/libros-infantiles/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/infantil-700x467.jpg"},{"t":"Latinoamericanos","href":"index.html#/latinoamericanos/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/latinoamericanos-1-700x467.jpg"},{"t":"Terror y misterio","href":"index.html#/terror-y-misterio/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/terror-700x467.jpg"},{"t":"Best sellers","href":"index.html#/best-sellers/","img":"https://bibliotecas.uai.cl/wp-content/uploads/2025/07/best-sellers-700x467.jpg"}],"reco":[{"t":"La vida privada de los árboles","a":"Alejandro Zambra","by":"Mayra Carrasco","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/11/edee9eeb0b0a366dc2a9db6f42babd0f0089302a-447x700.jpg"},{"t":"Asterios Polyp","a":"David Mazzucchelli","by":"Ezio Neyra","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/04/6b88eee845469487d9f7a7b7800e1056.webp"},{"t":"Rockeros celestes","a":"Darío Oses","by":"Mayra Carrasco","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/08/D_NQ_NP_2X_784031-MLC110809028045_042026-F-rockeros-celestes-dario-oses-493x700.webp"},{"t":"Kitchen","a":"Banana Yoshimoto","by":"Mayra Carrasco","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/07/Kitchen-Yoshimoto-Banana-9780671880187.jpg"},{"t":"El Emperador","a":"Ryszard Kapuściński","by":"Exequiel Karlen","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/07/978843392195.jpeg"},{"t":"Alice Guy","a":"Catel Muller","by":"Paula Valdebenito","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/06/612edDuCmdL._AC_UF10001000_QL80_-496x700.jpg"},{"t":"El nombre del viento","a":"Patrick Rothfuss","by":"Mayra Carrasco","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/06/el-nombre-del-viento-461x700.jpg"},{"t":"El arte de la lectura en tiempos de crisis","a":"Michèle Petit","by":"Fabiola Araya","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/04/articles-84114_thumbnail.thumb_iNormal-446x700.jpg"},{"t":"La casa en el mar más azul","a":"TJ Klune","by":"Almendra Calderón","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/04/6A5209F0-4A10-4FAA-83D0-1E2A4D63288AIMG100.jpg"},{"t":"Filmish","a":"Edward Ross","by":"Exequiel Karlen","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/04/Unknown.png"},{"t":"Marianela","a":"Benito Pérez Galdós","by":"Mayra Carrasco","img":"https://bibliotecas.uai.cl/wp-content/uploads/2026/04/e8d73cc2261ed2e9a7905d019b080828.webp"},{"t":"Las doradas manzanas del sol","a":"Ray Radbury","by":"Alejandro Martínez","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/04/308921_portada_las-doradas-manzanas-del-sol_ray-bradbury_201910151023.jpg"},{"t":"Trilogía de los tres cuerpos","a":"Cixin Liu","by":"Francisco Alfaro","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/04/trilogia-de-los-tres-cuerpos-460x700.jpg"},{"t":"Los Años","a":"Annie Ernaux","by":"Christian Anwandter","img":"https://bibliotecas.uai.cl/wp-content/uploads/2023/04/978849494145.jpg"}]}</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var D=JSON.parse($('#vdata').textContent);
+
+  /* ---------- Título palabra por palabra ---------- */
+  $('#hero-title').innerHTML='Encuentra un libro, un autor, un artículo o un tema'.split(' ').map(function(w,i){return '<span class="w" aria-hidden="true" style="--i:'+i+'">'+w+'</span>'}).join(' ');
+
+  /* ---------- Pasillo de estanterías (canvas) ---------- */
+  var cv=$('#aisle'), ctx=cv.getContext('2d'), W=0,H=0,DPR=1, camZ=0, speed=0.32, run=!reduce, px=0, py=0, tpx=0, tpy=0, last=0;
+  var SILVER=['#d9dde2','#cdd2d8','#e4e7eb','#c2c8cf','#b8bec6','#dde1e6','#cfd4da'];
+  var FAC=['#83368d','#bb8888','#ef3340','#24559d','#fcc002','#2bafaf','#00adda','#00a297','#e9662a'];
+  function rnd(seed){var x=Math.sin(seed*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+  var SEG=1.2, LEVELS=[-0.78,-0.4,-0.02,0.36,0.74], SHELF_H=0.34;
+  var cache={};
+  function books(seg,side){
+    var k=seg+'_'+side; if(cache[k]) return cache[k];
+    var out=[], s=seg*31+side*7;
+    LEVELS.forEach(function(y0,l){
+      var z=0, n=0;
+      while(z<SEG-0.02){
+        var r=rnd(s+l*13+n*3.7), w=0.035+r*0.05, h=SHELF_H*(0.62+rnd(s+n*5.1+l)*0.33);
+        var lean=rnd(s+n*2.3+l*9)>0.93;
+        var accent=rnd(s+n*7.7+l*3)>0.9;
+        out.push({z:z,w:w,y:y0,h:h,c:accent?FAC[Math.floor(rnd(s+n+l)*FAC.length)]:SILVER[Math.floor(rnd(s+n*1.3+l)*SILVER.length)],lean:lean});
+        z+=w+0.004+(rnd(s+n*9.1)>0.85?0.04:0); n++;
+      }
+    });
+    if(Object.keys(cache).length>200) cache={};
+    return cache[k]=out;
+  }
+  function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);draw();}
+  function draw(){
+    if(!W) return;
+    ctx.clearRect(0,0,W,H);
+    var f=Math.max(W,H*1.3)*0.42, cx=W/2+px*W*0.05, cy=H*0.5+py*H*0.04, X=1.35;
+    var P=function(x,y,z){return [cx+x/z*f, cy-y/z*f]};
+    var near=0.55, far=11;
+    var z0=Math.floor((camZ+near)/SEG);
+    // suelo y techo: líneas de fuga muy suaves
+    ctx.lineWidth=1;
+    for(var i=-3;i<=3;i++){var a=P(i*0.45,-0.95,near),b=P(i*0.45,-0.95,far);ctx.strokeStyle='rgba(120,128,138,'+(0.08-Math.abs(i)*0.012)+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+    for(var sgi=Math.ceil(far/SEG)+1;sgi>=0;sgi--){
+      var seg=z0+sgi, zs=seg*SEG-camZ;
+      if(zs>far||zs+SEG<near) continue;
+      [-1,1].forEach(function(side){
+        var x=side*X;
+        // tablas de los estantes
+        LEVELS.concat([1.12]).forEach(function(y){
+          var za=Math.max(near,zs), zb=Math.min(far,zs+SEG); if(zb<=za) return;
+          var fog=Math.max(0,Math.min(1,1-(za-1)/(far-1)));
+          var a=P(x,y,za), b=P(x,y,zb);
+          ctx.strokeStyle='rgba(140,148,158,'+(0.35*fog)+')';ctx.lineWidth=Math.max(0.6,2.2/za);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+        });
+        // montantes verticales
+        var zv=zs; if(zv>near&&zv<far){var t=P(x,1.12,zv),u=P(x,-0.95,zv),fogv=Math.max(0,Math.min(1,1-(zv-1)/(far-1)));ctx.strokeStyle='rgba(140,148,158,'+(0.45*fogv)+')';ctx.lineWidth=Math.max(0.8,3/zv);ctx.beginPath();ctx.moveTo(t[0],t[1]);ctx.lineTo(u[0],u[1]);ctx.stroke();}
+        // lomos de libros (de lejos a cerca)
+        var list=books(seg,side);
+        for(var k=list.length-1;k>=0;k--){
+          var bk=list[k], za=zs+bk.z, zb=za+bk.w; if(zb<near||za>far) continue; za=Math.max(near,za);
+          var fog=Math.max(0,Math.min(1,1-(za-1.2)/(far-1.2)));
+          var x2=x-side*0.02;
+          var p1=P(x2,bk.y+0.01,za),p2=P(x2,bk.y+0.01,zb),p3=P(x2,bk.y+bk.h,zb),p4=P(x2,bk.y+bk.h,za);
+          if(bk.lean){var dz=(zb-za)*0.6;p3=P(x2,bk.y+bk.h*0.96,zb+dz);p4=P(x2,bk.y+bk.h*0.96,za+dz);}
+          ctx.globalAlpha=0.9*fog; ctx.fillStyle=bk.c;
+          ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.lineTo(p4[0],p4[1]);ctx.closePath();ctx.fill();
+          ctx.globalAlpha=0.35*fog; ctx.fillStyle='#fff';
+          var q1=P(x2,bk.y+bk.h*0.78,za),q2=P(x2,bk.y+bk.h*0.78,zb),q3=P(x2,bk.y+bk.h*0.8,zb),q4=P(x2,bk.y+bk.h*0.8,za);
+          ctx.beginPath();ctx.moveTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);ctx.lineTo(q3[0],q3[1]);ctx.lineTo(q4[0],q4[1]);ctx.closePath();ctx.fill();
+        }
+        ctx.globalAlpha=1;
+      });
+    }
+    // luz al fondo del pasillo
+    var g=ctx.createRadialGradient(cx,cy,0,cx,cy,f*0.5);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+  function tick(t){
+    var dt=Math.min(0.05,(t-last)/1000||0); last=t;
+    px+=(tpx-px)*0.05; py+=(tpy-py)*0.05;
+    if(run) camZ+=speed*dt;
+    draw();
+    if(run||Math.abs(tpx-px)>0.001||Math.abs(tpy-py)>0.001) requestAnimationFrame(tick); else ticking=false;
+  }
+  var ticking=false; function kick(){if(!ticking){ticking=true;last=performance.now();requestAnimationFrame(tick);}}
+  addEventListener('resize',resize); resize(); camZ=0.3; draw(); if(run) kick();
+  $('#inicio').addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var b=this.getBoundingClientRect();tpx=((e.clientX-b.left)/b.width-.5)*-2;tpy=((e.clientY-b.top)/b.height-.5)*-2;kick();});
+  new IntersectionObserver(function(es){var vis=es[0].isIntersecting; if(vis&&run) kick(); else if(!vis) ticking=false;}).observe($('#inicio'));
+  var mb=$('#motion');
+  mb.addEventListener('click',function(){run=!run;mb.setAttribute('aria-pressed',run);$('#motion-i use').setAttribute('href',run?'#i-pause':'#i-play');mb.lastChild.textContent=run?'Pausar animación':'Reanudar animación';if(run)kick();});
+  if(reduce){mb.setAttribute('aria-pressed','false');$('#motion-i use').setAttribute('href','#i-play');mb.lastChild.textContent='Reanudar animación';}
+
+  /* ---------- Estado de hoy (hora de Chile) ---------- */
+  (function(){
+    var L={wd:[480,1170],sat:[540,825]};
+    try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+      var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute);
+      var s=d>=1&&d<=5?L.wd:(d===6?L.sat:null), hm=function(x){return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+      var open=s&&m>=s[0]&&m<s[1];
+      $('#live .dot').classList.toggle('open',!!open);
+      $('#live-t').innerHTML=open?'Biblioteca abierta<span class="t"> · hasta '+hm(s[1])+'</span>':'Biblioteca cerrada<span class="t"> · ver horarios</span>';
+    }catch(e){}
+  })();
+
+  /* ---------- Vitrina activa ---------- */
+  var track=$('#track'), stage=$('#stage'), more=$('#v-more'), x=0, v=reduce?0:28, auto=!reduce, hold=false, resumeT=0, half=0;
+  function card(tab,b){
+    if(tab==='temas') return '<a class="bk tema" href="'+esc(b.href)+'"><span class="cv" style="background-image:url('+esc(b.img)+')"><b>'+esc(b.t)+'</b></span></a>';
+    if(tab==='reco') return '<a class="bk" href="index.html#/libros-recomendados/"><span class="cv" style="background-image:url('+esc(b.img)+')"></span><small>Recomienda '+esc(b.by)+'</small><strong>'+esc(b.t)+'</strong><span>'+esc(b.a)+'</span></a>';
+    return '<a class="bk" href="'+esc(b.href)+'" target="_blank" rel="noopener"><span class="cv" style="background-image:url('+esc(b.img)+')"><i style="--c:'+b.c+'"></i></span><strong>'+esc(b.t)+'</strong><span>'+esc(b.a)+'</span></a>';
+  }
+  var MORE={nuevos:['index.html#/nuevos-libros/','Ver todos los libros nuevos'],temas:['index.html#/recursos-de-la-biblioteca/libros-por-tematica/','Ver todas las temáticas'],reco:['index.html#/libros-recomendados/','Ver todos los recomendados']};
+  function show(tab){
+    var items=D[tab].map(function(b){return card(tab,b)}).join('');
+    track.innerHTML=items+items; x=0; track.style.transform='translateX(0)';
+    track.classList.remove('swap');void track.offsetWidth;track.classList.add('swap');
+    requestAnimationFrame(function(){half=track.scrollWidth/2;});
+    more.href=MORE[tab][0]; more.firstChild.textContent=MORE[tab][1]+' ';
+    $$('.tabs button').forEach(function(b){var on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)moveInd($('.tabs .ind'),b);});
+  }
+  function moveInd(ind,el){if(!el.offsetWidth)return;ind.style.width=el.offsetWidth+'px';ind.style.transform='translateX('+el.offsetLeft+'px)';}
+  $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
+  $$('[data-goto]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.goto)})});
+  var lt=0;
+  function loop(t){var dt=Math.min(.05,(t-lt)/1000||0);lt=t;
+    if(auto&&!hold&&performance.now()>resumeT) x-=v*dt;
+    if(half){if(-x>=half)x+=half;if(x>0)x-=half;}
+    track.style.transform='translateX('+x+'px)';requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  /* pausa al pasar el mouse o tocar; arrastre manual */
+  stage.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true});
+  stage.addEventListener('pointerleave',function(){hold=false});
+  var down=false,sx=0,s0=0,moved=false;
+  stage.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;s0=x;track.classList.add('drag');stage.setPointerCapture&&stage.setPointerCapture(e.pointerId);});
+  stage.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>5)moved=true;if(moved){x=s0+dx;resumeT=performance.now()+2500;}});
+  stage.addEventListener('pointerup',function(){down=false;track.classList.remove('drag');});
+  stage.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  stage.addEventListener('dragstart',function(e){e.preventDefault()});
+  var pb=$('#play');
+  pb.addEventListener('click',function(){auto=!auto;pb.setAttribute('aria-pressed',auto);$('#play-t').textContent=auto?'Vitrina en movimiento · pausar':'Vitrina en pausa · reanudar';});
+  if(reduce){pb.setAttribute('aria-pressed','false');$('#play-t').textContent='Vitrina en pausa · reanudar';}
+  show('nuevos');
+  addEventListener('resize',function(){half=track.scrollWidth/2;moveInd($('.tabs .ind'),$('.tabs [aria-selected=true]'));moveDock();});
+
+  /* ---------- Menú inferior: indicador deslizante ---------- */
+  var dock=$('#dock'), dind=$('.dock .ind');
+  function moveDock(){var on=$('.dock .on');if(on)moveInd(dind,on);}
+  requestAnimationFrame(moveDock); document.fonts&&document.fonts.ready.then(function(){moveDock();moveInd($('.tabs .ind'),$('.tabs [aria-selected=true]'));});
+  $$('[data-dock]').forEach(function(a){
+    a.addEventListener('pointerenter',function(){moveInd(dind,a)});
+    a.addEventListener('focus',function(){moveInd(dind,a)});
+  });
+  dock.addEventListener('pointerleave',moveDock);
+
+  /* ---------- Búsqueda ---------- */
+  function primoURL(q){return 'https://bibliotecasuai.primo.exlibrisgroup.com/discovery/search?institution=56UAI_INST&vid=56UAI_INST:56UAI_INST&tab=LibraryCatalog&search_scope=MyInstitution&lang=es&query='+encodeURIComponent('any,contains,'+q);}
+  $('#finder').addEventListener('submit',function(e){e.preventDefault();var q=$('#q').value.trim();if(!q){$('#q').focus();return;}
+    var sc=$('input[name=scope]:checked').value; if(sc==='catalogo') window.open(primoURL(q),'_blank','noopener'); else location.href='index.html#/';});
+  function focusSearch(){scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){$('#q').focus()},reduce?0:350);}
+  $('#dock-search').addEventListener('click',focusSearch);
+  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();focusSearch();}});
+})();
+</script>
+</body>
+</html>
