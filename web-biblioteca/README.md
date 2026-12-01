@@ -1,4 +1,4 @@
-# Web Bibliotecas UAI — prototipo v4 (navegable)
+# Web Bibliotecas UAI — prototipo v5 (navegable)
 
 Rediseño del sitio [bibliotecas.uai.cl](https://bibliotecas.uai.cl/) que **mantiene su contenido real**
 y adopta la **línea visual de la UAI**: fondo blanco como base, plateado, gris y negro de apoyo, con el celeste como único acento.
@@ -6,6 +6,29 @@ Incluye **modo oscuro opcional** (botón sol/luna); por defecto la página siemp
 
 Abrir `index.html` en el navegador. Es un solo archivo: diseño, código y el contenido de las páginas van dentro.
 Las imágenes se cargan directamente desde bibliotecas.uai.cl.
+
+## Portada v5: decisiones de diseño
+
+| Problema detectado | Decisión |
+|---|---|
+| Buscador repetido | **Una sola búsqueda** central con selector Catálogo / Sitio. La lupa de la barra solo aparece cuando la búsqueda de la portada ya no está a la vista. |
+| Demasiado espacio, letras excesivas | Retícula de 1200 px, escala de espaciado de 4/8 px y escala tipográfica contenida (título 30–48 px, secciones 24–32 px). Portada de altura natural, no de pantalla completa. |
+| Elementos sin función | Se quitó el «ratón» de scroll, los mosaicos decorativos y las bandas negras. |
+| Vitrina fija | **Estantes arrastrables** (mouse con inercia, dedo en celular, flechas y teclado): libros nuevos, publicaciones, vitrina por temática y recomendados. |
+| Primera estampa | Justo después de la búsqueda, **Libros nuevos** con filtro por área (colores de cada facultad). |
+| Paleta poco rigurosa | Claro: blanco y plateado, negro solo en el texto. Oscuro: capas de grafito (fondo, superficie y tarjeta con tonos distintos). Celeste solo como acento. |
+
+Orden de la portada (cada bloque con una función):
+1. **Buscar**: búsqueda única, accesos más usados y estado de las bibliotecas en vivo («Abierta · hasta 19:30», según hora de Chile y el horario publicado).
+2. **Descubrir**: libros nuevos por área.
+3. **Resolver**: A un click por perfil, con íconos y descripción breve.
+4. **Explorar**: portadas de Servicios, Recursos e Investigación con sus principales páginas.
+5. **Investigación**: Web of Science Research Intelligence, 5.056 artículos indexados y publicaciones recientes.
+6. **Leer por gusto**: vitrina 3D por temática y modo vitrina.
+7. **Recomendados** del equipo, con reseña.
+8. **Visítanos**: las cuatro bibliotecas con estado, dirección, teléfono y horario.
+
+**Bases de datos** tiene una página modelo: directorio de 39 bases con buscador, filtro A–Z y botón Acceder.
 
 ## Navegación completa
 
